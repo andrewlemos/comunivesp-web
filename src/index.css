@@ -1,9 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
 @import "tailwindcss";
 
 @theme {
-  --font-main: "Poppins", "sans-serif";
-  --font-text: "Inter", "sans-serif";
+  --font-main: "Poppins", sans-serif;
+  --font-text: "Inter", sans-serif;
+
   --color-primary: #db4545;
   --color-secondary: #141313;
   --color-tertiary: #f2f2f2;
@@ -13,30 +15,129 @@
 
 @layer base {
   html,
-  body {
-    @apply h-full w-full;
+  body,
+  #root {
+    @apply h-full w-full bg-white;
   }
+
+  body {
+    @apply font-text antialiased;
+  }
+
   h1 {
     @apply font-main font-extrabold text-5xl;
   }
+
   h2 {
     @apply font-main font-bold text-4xl;
   }
+
   p {
-    @apply font-text text-tertiary;
+    @apply font-text text-black;
   }
+
   a {
-    @apply font-text text-tertiary;
+    @apply font-text text-black no-underline;
   }
-  input {
-    @apply bg-tertiary rounded-2xl h-10 p-4 border-1;
+
+  input,
+  textarea,
+  select {
+    @apply bg-tertiary rounded-2xl p-4 border border-gray-300 outline-none transition-all duration-300;
   }
-  .btn {
-    @apply bg-secondary text-quaternary rounded-2xl font-main font-bold h-10 w-80 cursor-pointer;
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    @apply ring-4 ring-red-200 border-red-400 shadow-lg;
+  }
+
+  input:hover,
+  textarea:hover,
+  select:hover {
+    @apply shadow-md;
   }
 }
 
+/* BOTÕES INTERATIVOS GLOBAIS */
+@layer components {
+  .btn {
+    @apply bg-secondary
+    text-quaternary
+    rounded-2xl
+    font-main
+    font-bold
+    h-12
+    w-80
+    cursor-pointer
+    transition-all
+    duration-300
+    ease-in-out
+    shadow-md;
+  }
+
+  .btn:hover {
+    @apply scale-105
+    -translate-y-1
+    shadow-2xl
+    brightness-110;
+  }
+
+  .btn:active {
+    @apply scale-95;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white;
+  }
+
+  .btn-success {
+    @apply bg-green-600 text-white;
+  }
+
+  .card-hover {
+    @apply transition-all
+    duration-300
+    hover:-translate-y-2
+    hover:shadow-2xl;
+  }
+}
+
+/* Remove setinhas do input number */
 input[type="number"] {
-    -moz-appearance: textfield;
-    appearance: textfield; /* Standard property for Firefox and other browsers */
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Scrollbar moderna */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f2f2f2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5c5c5;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #db4545;
+}
+
+/* Animação global */
+* {
+  scroll-behavior: smooth;
 }
